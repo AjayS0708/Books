@@ -888,9 +888,7 @@ def health_check():
         }), 500
 
 if __name__ == '__main__':
-    # Production: use environment variable for port, debug=False
-    # Development: debug=True
-    debug_mode = os.getenv('FLASK_DEBUG', 'False').lower() == 'true'
+    # Get port from environment variable or use default 5000
     port = int(os.getenv('PORT', 5000))
-    # For Render, must bind to 0.0.0.0 and use PORT env var
-    app.run(debug=debug_mode, host='0.0.0.0', port=port)
+    # Run the app
+    app.run(host='0.0.0.0', port=port, debug=False)  # Debug should be False in production
